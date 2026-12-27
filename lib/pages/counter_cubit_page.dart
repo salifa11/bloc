@@ -1,30 +1,23 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-class CounterCubitView extends StatelessWidget {
-  const CounterCubitView({super.key});
+class CounterCubitPage extends StatelessWidget {
+  const CounterCubitPage({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Counter Cubit'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('Counter Cubit'), centerTitle: true),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
+          children: [
             const Text(
               'You have pushed the button this many times:',
-              style: TextStyle(
-                fontSize: 20,
-              ),
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 20),
             ),
             const SizedBox(height: 8),
-            Text(
-              '0',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
+            Text('0', style: Theme.of(context).textTheme.headlineMedium),
           ],
         ),
       ),
