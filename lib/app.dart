@@ -1,4 +1,6 @@
+import 'package:bloc_test/cubit/counter_cubit.dart';
 import 'package:bloc_test/pages/counter_cubit_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 class App extends StatelessWidget {
@@ -8,7 +10,9 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter BLoC',
-      home: CounterCubitPage(),
+      home: BlocProvider(
+        create: (context) => CounterCubit(),
+        child: CounterCubitPage()),
     );
   }
 }

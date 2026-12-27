@@ -1,3 +1,5 @@
+import 'package:bloc_test/cubit/counter_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 class CounterCubitPage extends StatelessWidget {
@@ -17,7 +19,15 @@ class CounterCubitPage extends StatelessWidget {
               style: TextStyle(fontSize: 20),
             ),
             const SizedBox(height: 8),
-            Text('0', style: Theme.of(context).textTheme.headlineMedium),
+            BlocBuilder<CounterCubit, int>(
+              builder:(context, state){
+                return Text(
+                  '$state',
+                  
+
+                );
+              }
+              )
           ],
         ),
       ),
@@ -26,12 +36,16 @@ class CounterCubitPage extends StatelessWidget {
         spacing: 8,
         children: <Widget>[
           FloatingActionButton(
-            onPressed: () {},
+            onPressed: () {
+              context.read<CounterCubit>().increment();
+            },
             tooltip: 'Increment',
             child: const Icon(Icons.add),
           ),
           FloatingActionButton(
-            onPressed: () {},
+            onPressed: () {
+              context.read<CounterCubit>().decrement();
+            },
             tooltip: 'Decrement',
             child: const Icon(Icons.remove),
           ),
